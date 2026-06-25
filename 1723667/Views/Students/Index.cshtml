@@ -1,0 +1,69 @@
+﻿@model IEnumerable< _1723667.Models.Student>
+
+@{
+    ViewData["Title"] = "Students Directory";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">IT Department Students</h2>
+
+    <form asp-controller="Students" asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="searchString" class="form-control" placeholder="Search by Student Name or Major..." />
+            <button type="submit" class="btn btn-primary">Search</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Student Name</th>
+                <th>Major</th>
+                <th>Phone Number</th>
+                <th>Address</th>
+                <th>Mentor</th>
+                <th>Enrolled Courses</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-bold">@item.Name</td>
+                        <td>@(item.Major != null ? item.Major.Name : "Undeclared")</td>
+
+                        <td>@(item.StudentDetails != null ? item.StudentDetails.PhoneNumber : "N/A")</td>
+                        <td>@(item.StudentDetails != null ? item.StudentDetails.Address : "N/A")</td>
+
+                        <td>@(item.Mentor != null ? item.Mentor.Name : "None")</td>
+
+                        <td>
+                            @if (item.Courses != null && item.Courses.Any())
+                            {
+                                <ul class="mb-0 pl-3">
+                                    @foreach (var course in item.Courses)
+                                    {
+                                        <li>@course.Title</li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <span class="text-muted">Not enrolled</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No students found matching your search.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
